@@ -4,8 +4,13 @@ public class MapRouter {
     /**
      * Calculates travel time between two points.
      */
+    IMapsClient client; 
+    
+    MapRouter(IMapsClient client) { 
+        this.client = client; 
+    }
+
     public double calculateTravelTime(String start, String end) {
-        GoogleMapsClient client = new GoogleMapsClient();
         
         double time = client.getMinutesEstimate(start, end);
 
@@ -13,3 +18,6 @@ public class MapRouter {
         return time;
     }
 }
+
+
+ 
